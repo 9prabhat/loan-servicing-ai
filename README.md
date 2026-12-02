@@ -6,6 +6,28 @@ The reusable platform piece is the **Workflow Runtime**: a workflow is a YAML co
 
 > **Status:** built and tested. 79 automated tests pass, 10 golden journeys pass on chat and voice with zero gate refusals, and the load test is recorded in [docs/performance-report.md](docs/performance-report.md). Progress by step is in [docs/PLAN.md](docs/PLAN.md).
 
+## Screenshots
+
+**Voice call from the browser.** A separate call screen: state, live captions, and the documents the agent shares during the call.
+
+![Voice call: call ended, with captions and the loan summary card on screen](docs/screenshots/01-voice-call.png)
+
+**Chat.** Verified with the in-chat form; the foreclosure quote is computed in code and shown as a card with a PDF download.
+
+![Chat: verified, foreclosure amount answered with a quote card](docs/screenshots/02-chat-foreclosure.png)
+
+**Admin: customer.** Loans, conversations with outcomes, service requests and promises to pay. Contact details and the date of birth are masked; each reveal is audited.
+
+![Admin portal: customer profile with loans and conversations](docs/screenshots/03-admin-customer.png)
+
+**Admin: loan.** Schedule built by the same finance code the agent uses, the closure amount today, and payment recording.
+
+![Admin portal: home loan with schedule and closure amount](docs/screenshots/04-admin-loan.png)
+
+**Admin: trace of one turn.** Request, agent turn, two LLM calls, tools, each LMS call and every SQL statement, from OpenTelemetry spans.
+
+![Admin portal: trace waterfall of one chat turn](docs/screenshots/05-admin-trace.png)
+
 ## What is in this repository, and what is not
 
 | Part | Where | In this repo |
