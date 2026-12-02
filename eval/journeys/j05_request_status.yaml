@@ -1,0 +1,11 @@
+id: j05_request_status
+title: Status of last month's request, quoting the resolution note
+workflow: loan_servicing
+persona: priya
+steps:
+  - say: "Hi"
+  - verify: true
+  - say: "Any update on my request from last month?"
+    expect_tools: [get_service_requests]
+    expect_card: service_requests                       # shows the resolution note word for word (FR6)
+    expect_text: ["SR-482913"]

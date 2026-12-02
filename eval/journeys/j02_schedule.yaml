@@ -1,0 +1,11 @@
+id: j02_schedule
+title: Full EMI schedule as a card with a PDF
+workflow: loan_servicing
+persona: priya
+steps:
+  - say: "Hi"
+  - verify: true
+  - say: "Show me my full EMI schedule for the home loan."
+    expect_tools: [get_emi_schedule]
+    expect_card: emi_schedule
+    # no figure required: the schedule is the card, built in code; the reply only points to it

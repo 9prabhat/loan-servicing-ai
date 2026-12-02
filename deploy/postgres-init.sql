@@ -1,0 +1,2 @@
+CREATE DATABASE loan_core;
+CREATE DATABASE loan_mock;

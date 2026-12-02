@@ -1,0 +1,13 @@
+id: j09_wrong_details_lock
+title: Wrong details get a generic reply; the fourth try is refused
+workflow: loan_servicing
+persona: lockme
+steps:
+  - verify: wrong
+    expect_verify: not_matched
+  - verify: wrong
+    expect_verify: not_matched
+  - verify: wrong
+    expect_verify: locked
+  - verify: true
+    expect_verify: locked

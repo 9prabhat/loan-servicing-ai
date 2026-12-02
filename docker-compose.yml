@@ -1,0 +1,78 @@
+# make demo  ->  docker compose up --build -d
+# Keys (ANTHROPIC_API_KEY etc.) come from .env; without them the deterministic stub runs every journey.
+x-env: &env
+  env_file:
+    - path: .env
+      required: false
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.34
+    ports: ["8025:8025"]
+
+  mock-enterprise:
+    build: services/mock-enterprise
+    <<: *env
+    environment:
+      MOCK_DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/loan_mock
+      MOCK_PUBLIC_URL: http://localhost:8100
+      APP_TODAY: ${APP_TODAY:-2026-11-27}
+    ports: ["8100:8100"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health')"]
+      interval: 3s
+      retries: 20
+
+  core-backend:
+    build: services/core-backend
+    <<: *env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/loan_core
+      MOCK_ENTERPRISE_URL: http://mock-enterprise:8100
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      APP_TODAY: ${APP_TODAY:-2026-11-27}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:5174
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      mock-enterprise: { condition: service_healthy }
+
+  seed:
+    build: services/core-backend
+    <<: *env
+    environment:
+      MOCK_ENTERPRISE_URL: http://mock-enterprise:8100
+      APP_TODAY: ${APP_TODAY:-2026-11-27}
+    command: ["python", "-m", "core_backend.seed"]
+    depends_on:
+      mock-enterprise: { condition: service_healthy }
+    restart: "no"
+
+  customer-web:
+    build: apps/customer-web
+    ports: ["5173:80"]
+    depends_on: [core-backend]
+
+  admin-portal:
+    build: apps/admin-portal
+    ports: ["5174:80"]
+    depends_on: [core-backend]
+
+volumes:
+  pgdata:

@@ -1,0 +1,11 @@
+id: j03_foreclosure
+title: Amount to close the home loan today (floating rate, no charge)
+workflow: loan_servicing
+persona: priya
+steps:
+  - say: "How much do I need to close my home loan today?"
+  - verify: true
+    expect_tools: [quote_foreclosure]
+    expect_card: foreclosure
+    expect_figures: ["₹22,45,730.23", "30 Nov 2026"]
+    expect_text: ["foreclosure charge"]

@@ -1,0 +1,10 @@
+id: j06_escalate
+title: Asks for a person; a callback request carries the summary
+workflow: loan_servicing
+persona: priya
+steps:
+  - say: "Hi"
+  - verify: true
+  - say: "I want to talk to a person about my home loan."
+    expect_tools: [escalate_to_human]
+    expect_card: service_request

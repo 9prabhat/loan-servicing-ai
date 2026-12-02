@@ -1,0 +1,11 @@
+id: j01_next_emi
+title: Next EMI and what is still owed
+workflow: loan_servicing
+persona: priya
+steps:
+  - say: "When is my next EMI on the home loan, and how much do I still owe?"
+    expect_tools: []                      # asks who they are first (chat: form; voice: spoken details)
+  - verify: true
+    expect_tools: [get_loan_summary]
+    expect_card: loan_summary
+    expect_figures: ["5 Dec 2026", "₹22,33,948.45"]     # what the question asks: when, and how much is owed

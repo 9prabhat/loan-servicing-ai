@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/call/callscreen.tsx","./src/chat/cardview.tsx","./src/chat/chatwidget.tsx","./src/chat/identitycard.tsx","./src/chat/voice.ts"],"version":"5.9.3"}

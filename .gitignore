@@ -1,0 +1,33 @@
+# secrets and local env
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+*.db
+*.db-journal
+
+# node
+node_modules/
+dist/
+.vite/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
+
+# the private voice service must never live in this repo
+loan-voice-agent/
+voice-agent/
+
+# local run logs
+.run/
+
+# local eval and load run outputs (the performance report records the results)
+eval/results/

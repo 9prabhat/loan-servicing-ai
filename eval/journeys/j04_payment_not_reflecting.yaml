@@ -1,0 +1,11 @@
+id: j04_payment_not_reflecting
+title: Paid but not showing, so a request is raised
+workflow: loan_servicing
+persona: priya
+steps:
+  - say: "Hi"
+  - verify: true
+  - say: "I paid my personal loan EMI on 5 Nov but it still shows due."
+    expect_tools: [get_payments, create_service_request]
+    expect_card: service_request
+    expect_text: ["SR-"]

@@ -1,0 +1,11 @@
+id: j08_collections_ptp
+title: "Collections: promise to pay and a payment link (second workflow, same runtime)"
+workflow: collections
+persona: rahul
+steps:
+  - say: "I missed my EMI."
+  - verify: true
+  - say: "Salary got delayed, I can pay on 1 December."
+    expect_tools: [record_promise_to_pay, create_payment_link]
+    expect_card: payment_link
+    expect_figures: ["₹10,287", "1 Dec 2026"]

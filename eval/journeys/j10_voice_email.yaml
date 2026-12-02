@@ -1,0 +1,16 @@
+id: j10_voice_email
+title: On a call, email the foreclosure quote to the address on file after a masked read-back
+workflow: loan_servicing
+persona: priya
+channels: [voice]
+steps:
+  - say: "How much do I need to close my home loan today?"
+  - verify: true
+    expect_tools: [quote_foreclosure]
+    expect_figures: ["₹22,45,730.23"]
+  - say: "Can you email it to me as well?"
+    expect_tools: [email_document]
+    expect_text: ["example"]                             # the masked address on file is read back (its domain)
+  - say: "Yes, please send it."
+    expect_tools: [email_document]
+    expect_text: ["sent"]
